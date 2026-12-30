@@ -95,7 +95,55 @@ function createCar(spec,ai=false){const root=addGroup(scene,spec.x,0,spec.z);roo
   for(const x of [-width*.42,width*.42]){for(const z of [-length*.31,length*.31]){const tire=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.25,18),rubber);tire.rotation.z=Math.PI/2;tire.position.set(x,.39,z);tire.castShadow=true;g.add(tire);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.265,12),wheelMetal);rim.rotation.z=Math.PI/2;rim.position.set(x*1.01,.39,z);g.add(rim);root.userData.wheels??=[];root.userData.wheels.push(tire,rim);}}
   for(const x of [-.65,.65]){const h=addBox(g,x,.78,length*.51,.43,.2,.12,headMat,{cast:false});h.material=headMat;const t=addBox(g,x,.78,-length*.51,.45,.18,.1,tailMat,{cast:false});t.material=tailMat;const beam=new THREE.SpotLight(0xffe6bf,.0,31,Math.PI/7,.6,1.1);beam.position.set(x,.8,length*.51);beam.target.position.set(x,0,9);g.add(beam);g.add(beam.target);root.userData.beams??=[];root.userData.beams.push(beam);}
   if(spec.type==='police'){addBox(g,0,1.62,-.1,.9,.13,.42,mat('lightbar',0x353942,.38,.5));addBox(g,-.26,1.73,-.1,.38,.16,.18,mat('blueLight',0x228dff,.22,0,{emissive:0x157bff,emissiveIntensity:1.7}),{cast:false});addBox(g,.26,1.73,-.1,.38,.16,.18,mat('redLight',0xff3434,.22,0,{emissive:0xff1212,emissiveIntensity:1.7}),{cast:false});addBox(g,0,.78,0,.018,.43,4.5,whiteLine,{cast:false});}
-  if(spec.type==='luxury') {addBox(g,0,1.16,-.02,1.18,.46,1.38,mat('roofBlack',0x151b26,.18,.55));}
+  if(spec.type==='luxury') {
+    // NIGHTFALL: Scorpio S11-inspired luxury SUV kit (bold face, planted stance, utility protection).
+    const kitBlack=mat('nightfallKit',0x090d12,.28,.82);
+    const kitTrim=mat('nightfallTrim',0x293746,.22,.78);
+    const kitChrome=mat('nightfallChrome',0xd0dae0,.16,.92);
+    const grille=mat('nightfallGrille',0x080b0f,.38,.72);
+
+    // Tall stepped hood/cabin and black panoramic roof.
+    addBox(g,0,1.16,-.02,1.18,.46,1.38,mat('roofBlack',0x151b26,.18,.55));
+    addBox(g,0,1.43,-.18,1.02,.10,.46,kitBlack);
+    for(let x=-.32;x<=.32;x+=.32)addBox(g,x,1.47,-.18,.035,.10,.48,kitChrome,{cast:false});
+
+    // Dark seven-slat commanding grille, with metallic surround and integrated DRL strips.
+    addBox(g,0,.91,length*.505,1.08,.43,.095,grille);
+    addBox(g,0,1.12,length*.535,1.22,.10,.065,kitChrome);
+    addBox(g,-.62,.93,length*.565,.10,.38,.05,kitChrome);
+    addBox(g,.62,.93,length*.565,.10,.38,.05,kitChrome);
+    for(let x=-.44;x<=.44;x+=.176)addBox(g,x,.93,length*.565,.045,.31,.04,kitTrim);
+    for(const x of [-.72,.72])addBox(g,x,.91,length*.58,.16,.10,.07,headMat,{cast:false});
+
+    // Wide utility fender flares give a planted, body-on-body stance.
+    for(const x of [-width*.5-width*.025,width*.5+width*.025]){
+      addBox(g,x,.70,-length*.31,.14,.48,.86,kitBlack);
+      addBox(g,x,.70,length*.31,.14,.48,.86,kitBlack);
+      addBox(g,x,.98,-length*.31,.12,.14,.76,kitTrim);
+      addBox(g,x,.98,length*.31,.12,.14,.76,kitTrim);
+      addBox(g,x*.98,.31,0,.16,.12,length*.72,kitBlack);
+    }
+
+    // Deep running boards / side steps.
+    for(const x of [-width*.49,width*.49]){
+      addBox(g,x,.30,0,.30,.12,length*.70,kitBlack);
+      addBox(g,x,.38,length*.22,.34,.09,.40,kitTrim);
+      addBox(g,x,.38,-length*.22,.34,.09,.40,kitTrim);
+    }
+
+    // Roof spoiler and high-mounted safari-style stop lamp.
+    addBox(g,0,1.68,-length*.27,1.18,.10,.30,kitBlack);
+    addBox(g,0,1.78,-length*.34,.92,.055,.16,kitTrim);
+    addBox(g,0,1.64,-length*.405,.38,.10,.055,tailMat,{cast:false});
+
+    // Rear upper spoiler, angular guard, and twin protector corners.
+    addBox(g,0,1.26,-length*.49,1.16,.12,.22,kitBlack);
+    addBox(g,0,.61,-length*.535,1.30,.34,.15,kitBlack);
+    addBox(g,-.58,.82,-length*.54,.14,.55,.14,kitTrim);
+    addBox(g,.58,.82,-length*.54,.14,.55,.14,kitTrim);
+    addBox(g,-.58,.58,-length*.58,.22,.12,.28,kitChrome);
+    addBox(g,.58,.58,-length*.58,.22,.12,.28,kitChrome);
+  }
   root.userData={...root.userData,spec,ai,velocity:0,yaw:spec.yaw||0,steer:0,occupied:false,heading:spec.yaw||0,wheels:root.userData.wheels||[],beams:root.userData.beams||[],wheelBase:2.5};return root;}
 for(const v of vehicleSpecs)vehicles.push(createCar(v));
 // Hero car on showroom apron is the target for the cinematic film, remaining drivable afterward.
