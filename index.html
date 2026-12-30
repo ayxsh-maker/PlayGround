@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101629" />
+  <title>Neon Coast — Open World Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="Neon Coast 3D game world"></canvas>
+    <div class="film-grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Coast home"><span class="brand-mark">N</span><span>NEON<span class="brand-light">COAST</span></span></a>
+      <div class="top-center"><span class="live-dot"></span><span>VICE CITY DISTRICT</span><i></i><span id="clock">19:42</span></div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle ambient sound" title="Ambient sound"><span id="sound-icon">♫</span></button>
+    </header>
+
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="eyebrow-line"></span> FREE ROAM <span class="mission-star">✦</span></div>
+      <h1>Own the<br><em>golden hour.</em></h1>
+      <p>Find your ride. Feel the coast.<br>Make this city yours.</p>
+      <div class="objective"><span class="objective-icon">⌖</span><span><b>THE LONG WAY HOME</b><small>Take the black coupe to the coast</small></span><span class="objective-arrow">↗</span></div>
+      <button id="cinematic-btn" class="cinematic-btn"><span class="play-icon">▶</span><span><b>CINEMATIC DRIVE</b><small>Experience the hero route</small></span><span class="button-arrow">↗</span></button>
+    </section>
+
+    <section class="status-pill glass"><span class="status-icon">◉</span><span id="status-text">ON FOOT</span><span class="status-divider"></span><span class="status-speed"><b id="speed-value">0</b><small>KM/H</small></span></section>
+
+    <section class="map-card glass" aria-label="City map">
+      <div class="map-head"><span>COASTLINE</span><span class="map-north">N ↑</span></div>
+      <canvas id="minimap" width="176" height="132"></canvas>
+      <div class="map-footer"><span><i class="map-dot player-dot"></i> YOU</span><span><i class="map-dot target-dot"></i> SHOWROOM</span></div>
+    </section>
+
+    <div id="prompt" class="prompt glass hidden"><span class="keycap">E</span><span id="prompt-label">ENTER VEHICLE</span></div>
+    <div id="toast" class="toast glass hidden"></div>
+    <div id="cinema-caption" class="cinema-caption hidden"><span id="shot-number">01</span><span id="shot-title">THE ARRIVAL</span><small>NEON COAST / AUTOMOTIVE FILM</small></div>
+    <div id="crosshair" class="crosshair hidden"><span></span></div>
+
+    <div class="controls-card glass" id="controls-card">
+      <div class="controls-heading"><span>HOW TO PLAY</span><button id="controls-close" aria-label="Close controls">×</button></div>
+      <div class="control-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move / drive</span></div>
+      <div class="control-row"><kbd>SHIFT</kbd><span>Sprint / handbrake</span></div>
+      <div class="control-row"><kbd>SPACE</kbd><span>Jump / handbrake</span></div>
+      <div class="control-row"><kbd>E</kbd><span>Enter / exit vehicle</span></div>
+      <div class="control-row"><span class="mouse-icon">◉</span><span>Drag to orbit camera</span></div>
+      <div class="mobile-note">On mobile: left side to move · right side to look</div>
+    </div>
+    <button id="help-btn" class="help-btn glass" aria-label="Show controls">?</button>
+
+    <div class="bottom-hud">
+      <div class="location"><span class="location-pin">⌖</span><div><b id="district-name">OCEAN DRIVE</b><small>GOLDEN COAST • 1986</small></div></div>
+      <div class="drive-controls hidden" id="drive-controls"><span>W / GAS</span><span>S / BRAKE</span><span>A D / STEER</span><span>SHIFT / DRIFT</span></div>
+      <div class="time-label"><span class="sun-icon">☼</span><span id="time-label">SUNSET<br><small>GOLDEN HOUR</small></span></div>
+    </div>
+
+    <div class="mobile-actions">
+      <button id="mobile-sprint" class="action-btn">RUN</button>
+      <button id="mobile-jump" class="action-btn">JUMP</button>
+      <button id="mobile-enter" class="action-btn enter-action hidden">ENTER</button>
+    </div>
+    <div id="loading" class="loading"><div class="loading-logo">NEON<span>COAST</span></div><div class="loading-bar"><i></i></div><small>WAKING UP THE CITY</small></div>
+    <div id="error" class="error hidden">Your browser couldn't start the 3D renderer. Try a current version of Chrome, Firefox, or Safari.</div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
