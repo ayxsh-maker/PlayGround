@@ -8,14 +8,16 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.16;
+renderer.setClearColor(0x91adc1, 1);
 const camera = new THREE.PerspectiveCamera(54, 1, .1, 420);
 scene.fog = new THREE.FogExp2(0x7c91a6, .0032);
 
-const hemi = new THREE.HemisphereLight(0xccecff, 0x1a2e45, 1.72); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xcfeaff, 3.35); sun.position.set(-54, 78, -88); sun.castShadow = true;
-sun.shadow.mapSize.set(1536, 1536); sun.shadow.camera.left = -95; sun.shadow.camera.right = 95; sun.shadow.camera.top = 95; sun.shadow.camera.bottom = -95; sun.shadow.bias = -.0004; scene.add(sun);
-const fill = new THREE.DirectionalLight(0x72bfff, .88); fill.position.set(45, 28, 50); scene.add(fill);
+const hemi = new THREE.HemisphereLight(0xe6f4ff, 0x263b50, 1.92); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xdaf1ff, 3.05); sun.position.set(-54, 78, -88); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -125; sun.shadow.camera.right = 125; sun.shadow.camera.top = 125; sun.shadow.camera.bottom = -125; sun.shadow.normalBias = .035; sun.shadow.bias = -.00015; sun.shadow.radius = 4.5; scene.add(sun);
+const fill = new THREE.DirectionalLight(0x83c8ff, 1.02); fill.position.set(45, 28, 50); scene.add(fill);
+scene.environment = null;
 const sky = new THREE.Mesh(new THREE.SphereGeometry(380, 32, 18), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { uNight: { value: 0 } }, vertexShader: 'varying vec3 vPos; void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}', fragmentShader: 'varying vec3 vPos; uniform float uNight; void main(){float h=normalize(vPos).y; vec3 top=mix(vec3(.10,.20,.36),vec3(.018,.035,.10),uNight);vec3 mid=mix(vec3(.58,.76,.88),vec3(.12,.18,.34),uNight);vec3 low=mix(vec3(.82,.88,.92),vec3(.07,.12,.22),uNight);float t=smoothstep(-.05,.82,h);vec3 c=mix(low,mid,smoothstep(-.18,.18,h));c=mix(c,top,t);float glow=exp(-pow((h+.025)*9.0,2.0));c+=vec3(.20,.65,.95)*glow*(1.0-uNight)*.28;gl_FragColor=vec4(c,1.0);}' })); scene.add(sky);
 const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(5, 24, 16), new THREE.MeshBasicMaterial({ color: 0xbfe2ff })); sunDisc.position.set(-82, 25, -140); scene.add(sunDisc);
 
@@ -119,7 +121,7 @@ for(let i=0;i<16;i++){const x=-105+i*14;const sign=addBox(scene,x,7,-4,.12,4,.12
 const keys=new Set();let isDriving=false,activeCar=null,camYaw=Math.PI,camPitch=.22,drag=null,toastTimer=0,dayPhase=.38,cinematic=null,lastTime=performance.now(),ambient=null,ambienceOn=false;
 const $=s=>document.querySelector(s);const prompt=$('#prompt'),promptLabel=$('#prompt-label'),toast=$('#toast');
 function notify(msg){toast.textContent=msg;toast.classList.remove('hidden');toastTimer=2.4;}
-function updateTime(dt){dayPhase=(dayPhase+dt*.0022)%1;const night=Math.max(0,Math.min(1,(dayPhase-.62)*3));sky.material.uniforms.uNight.value=night;water.material.uniforms.uNight.value=night;sun.intensity=3.35*(1-night*.78);hemi.intensity=1.72-night*.62;fill.intensity=.88+night*.25;scene.fog.color.setRGB(.49*(1-night)+.035*night,.57*(1-night)+.075*night,.65*(1-night)+.16*night);scene.fog.density=.0032+night*.0015;sunDisc.visible=night<.85;const hh=Math.floor(17+dayPhase*7)%24,mm=Math.floor((dayPhase*60)%60);$('#clock').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;$('#time-label').innerHTML=night>.55?'NEON NIGHT<br><small>AFTER DARK</small>':'SUNSET<br><small>GOLDEN HOUR</small>';for(const v of vehicles){for(const b of v.userData.beams)b.intensity=.8+night*2.7;}}
+function updateTime(dt){dayPhase=(dayPhase+dt*.0022)%1;const night=Math.max(0,Math.min(1,(dayPhase-.62)*3));sky.material.uniforms.uNight.value=night;water.material.uniforms.uNight.value=night;sun.intensity=3.05*(1-night*.76);hemi.intensity=1.92-night*.68;fill.intensity=1.02+night*.28;scene.fog.color.setRGB(.49*(1-night)+.035*night,.57*(1-night)+.075*night,.65*(1-night)+.16*night);scene.fog.density=.0032+night*.0015;sunDisc.visible=night<.85;const hh=Math.floor(17+dayPhase*7)%24,mm=Math.floor((dayPhase*60)%60);$('#clock').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;$('#time-label').innerHTML=night>.55?'NEON NIGHT<br><small>AFTER DARK</small>':'SUNSET<br><small>GOLDEN HOUR</small>';for(const v of vehicles){for(const b of v.userData.beams)b.intensity=.8+night*2.7;}}
 function nearestCar(){let best=null,dist=4.6;for(const c of vehicles){const d=player.position.distanceTo(c.position);if(d<dist){best=c;dist=d;}}return best;}
 function enterCar(car){if(!car)return;activeCar=car;isDriving=true;car.userData.occupied=true;car.userData.velocity=0;player.visible=false;player.position.copy(car.position);prompt.classList.add('hidden');$('#mobile-enter').classList.add('hidden');$('#status-text').textContent=car.userData.spec.name;$('#drive-controls').classList.remove('hidden');$('#mobile-sprint').textContent='DRIFT';$('#mobile-jump').textContent='BRAKE';notify(`ENTERED  ${car.userData.spec.name}`);camYaw=car.userData.yaw+Math.PI;}
 function exitCar(){if(!activeCar)return;const car=activeCar;player.position.copy(car.position).add(new THREE.Vector3(Math.cos(car.userData.yaw)*2.1,0,-Math.sin(car.userData.yaw)*2.1));player.visible=true;player.userData.yaw=car.userData.yaw;car.userData.occupied=false;car.userData.velocity=0;activeCar=null;isDriving=false;$('#status-text').textContent='ON FOOT';$('#drive-controls').classList.add('hidden');$('#mobile-sprint').textContent='RUN';$('#mobile-jump').textContent='JUMP';notify('BACK ON THE STREET');}
